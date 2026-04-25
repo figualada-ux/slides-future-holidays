@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Tenses & Holidays — 1º ESO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --slide-w: 1000px;
+  --slide-h: 580px;
+  --will:    #1a56a0;
+  --will-lt: #deeaf9;
+  --going:   #0a7c5c;
+  --going-lt:#d4f0e6;
+  --pc:      #6b3fa0;
+  --pc-lt:   #ece3f8;
+  --inv:     #b05a00;
+  --inv-lt:  #fdecd5;
+  --bg:      #f5f2ec;
+  --dark:    #1a1612;
+  --mid:     #4a4540;
+  --light:   #8a8078;
+  --white:   #ffffff;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #2a2520;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 16px;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ccc;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.ctrl-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.ctrl-btn:hover { background: rgba(255,255,255,0.2); }
+.ctrl-btn:disabled { opacity: 0.3; cursor: default; }
+.slide-counter { min-width: 80px; text-align: center; }
+.dot-row { display: flex; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s; }
+.dot.active { background: #fff; transform: scale(1.3); }
+
+/* SLIDE FRAME */
+.slide-frame {
+  width: min(var(--slide-w), 100vw - 40px);
+  aspect-ratio: 1000 / 580;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+
+/* SLIDES */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+/* ===== SLIDE 1 — COVER ===== */
+#s1 {
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 56px 64px;
+}
+#s1::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,86,160,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+#s1::after {
+  content: '✈';
+  position: absolute;
+  top: 40px; right: 60px;
+  font-size: 120px;
+  opacity: 0.12;
+}
+.s1-tag {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 18px;
+}
+.s1-title {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.s1-title span { color: #7ab8f5; }
+.s1-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.s1-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.pill-w { background: rgba(26,86,160,0.25); border-color: rgba(122,184,245,0.5); color: #7ab8f5; }
+.pill-g { background: rgba(10,124,92,0.25); border-color: rgba(78,200,153,0.5); color: #4ec899; }
+.pill-p { background: rgba(107,63,160,0.25); border-color: rgba(178,140,230,0.5); color: #b28ce6; }
+.pill-i { background: rgba(176,90,0,0.25); border-color: rgba(245,170,80,0.5); color: #f5aa50; }
+.s1-num {
+  position: absolute;
+  bottom: 28px; right: 40px;
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+}
+
+/* ===== TENSE SLIDES (2,3,4) ===== */
+.tense-slide {
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100%;
+}
+.tense-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 36px;
+  position: relative;
+}
+.tense-left::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1), transparent);
+}
+.tense-accent {
+  width: 36px; height: 4px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.tense-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--dark);
+}
+.tense-use {
+  font-size: 13px;
+  color: var(--light);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.tense-formula {
+  font-family: monospace;
+  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  line-height: 1.8;
+}
+.tense-right {
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.tense-right h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--light);
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+.ex-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.ex-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ex-content {}
+.ex-en {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1.4;
+}
+.ex-en mark {
+  background: transparent;
+  font-weight: 600;
+  padding: 0 1px;
+}
+.ex-context {
+  font-size: 12px;
+  color: var(--light);
+  margin-top: 3px;
+}
+.when-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* WILL colors */
+.will-accent { background: var(--will); }
+.will-formula { background: var(--will-lt); color: var(--will); }
+.will-mark { color: var(--will); }
+.will-when { background: var(--will-lt); color: var(--will); }
+
+/* GOING TO colors */
+.going-accent { background: var(--going); }
+.going-formula { background: var(--going-lt); color: var(--going); }
+.going-mark { color: var(--going); }
+.going-when { background: var(--going-lt); color: var(--going); }
+
+/* PC colors */
+.pc-accent { background: var(--pc); }
+.pc-formula { background: var(--pc-lt); color: var(--pc); }
+.pc-mark { color: var(--pc); }
+.pc-when { background: var(--pc-lt); color: var(--pc); }
+
+/* ===== SLIDE 5 — COMPARISON ===== */
+#s5 {
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 64px;
+  gap: 0;
+}
+#s5 h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 8px;
+  text-align: center;
+}
+#s5 .s5-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 28px;
+  text-align: center;
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 180px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  width: 100%;
+}
+.cmp-row:last-of-type { border: none; }
+.cmp-tag {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.cmp-sentence {
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.5;
+}
+.cmp-sentence strong { }
+.cmp-reason {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+  text-align: right;
+}
+.cmp-tag-w { background: var(--will-lt); color: var(--will); }
+.cmp-tag-g { background: var(--going-lt); color: var(--going); }
+.cmp-tag-p { background: var(--pc-lt); color: var(--pc); }
+.cmp-w { color: #7ab8f5; }
+.cmp-g { color: #4ec899; }
+.cmp-p { color: #b28ce6; }
+
+/* ===== SLIDE 6 — VOCABULARY ===== */
+#s6 {
+  background: #fffaf4;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 56px;
+}
+#s6 h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+#s6 .s6-sub {
+  font-size: 13px;
+  color: var(--light);
+  margin-bottom: 24px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+.vocab-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 3px solid var(--inv);
+}
+.vocab-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.vocab-card .vc-en { font-size: 14px; font-weight: 600; color: var(--dark); }
+.vocab-card .vc-es { font-size: 12px; color: var(--light); }
+.vocab-card .vc-ex { font-size: 11px; color: var(--inv); margin-top: 4px; display: none; font-style: italic; }
+.vocab-card:hover .vc-ex { display: block; }
+
+/* ===== SLIDE 7 — INVITATIONS ===== */
+#s7 {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 56px;
+}
+#s7 h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+#s7 .s7-sub {
+  font-size: 13px;
+  color: var(--light);
+  margin-bottom: 22px;
+}
+.inv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+}
+.inv-card {
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.inv-card.invite  { background: #e8f4ff; border-left: 3px solid var(--will); }
+.inv-card.accept  { background: var(--going-lt); border-left: 3px solid var(--going); }
+.inv-card.decline { background: #fff0f0; border-left: 3px solid #c0392b; }
+.inv-card.suggest { background: var(--inv-lt); border-left: 3px solid var(--inv); }
+.inv-type {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.inv-card.invite  .inv-type { color: var(--will); }
+.inv-card.accept  .inv-type { color: var(--going); }
+.inv-card.decline .inv-type { color: #c0392b; }
+.inv-card.suggest .inv-type { color: var(--inv); }
+.inv-phrases { display: flex; flex-direction: column; gap: 5px; }
+.inv-phrase {
+  background: rgba(255,255,255,0.7);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+}
+.inv-dialogue {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.inv-dialogue-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--light);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.bubble-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+.bubble-row.right { flex-direction: row-reverse; }
+.bubble-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; flex-shrink: 0;
+}
+.av-a { background: var(--will-lt); color: var(--will); }
+.av-b { background: var(--going-lt); color: var(--going); }
+.bubble {
+  max-width: 340px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bubble.a { background: var(--will-lt); color: var(--will); border-top-left-radius: 4px; }
+.bubble.b { background: var(--going-lt); color: var(--going); border-top-right-radius: 4px; }
+
+/* ===== SLIDE 8 — QUIZ ===== */
+#s8 {
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 64px;
+  gap: 20px;
+}
+#s8 h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #fff;
+  text-align: center;
+}
+#s8 .q8-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+}
+.quiz-q {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 18px 24px;
+  width: 100%;
+}
+.quiz-q .qtext {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.qopt {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: var(--font-body);
+}
+.qopt:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); }
+.qopt.correct { background: rgba(10,124,92,0.3); border-color: var(--going); color: #4ec899; }
+.qopt.wrong   { background: rgba(180,30,30,0.3); border-color: #e74c3c; color: #ff8a8a; }
+.quiz-score {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+}
+.quiz-score span { color: #fff; }
+
+/* ===== SLIDE 9 — SUMMARY ===== */
+#s9 {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 64px;
+  text-align: center;
+  gap: 24px;
+}
+#s9 h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--dark);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+.sum-card {
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: left;
+}
+.sum-card.will-s   { background: var(--will-lt); }
+.sum-card.going-s  { background: var(--going-lt); }
+.sum-card.pc-s     { background: var(--pc-lt); }
+.sum-card .sc-name { font-size: 11px; font-weight: 600; letter-spacing:.08em; text-transform:uppercase; margin-bottom: 8px; }
+.sum-card.will-s  .sc-name { color: var(--will); }
+.sum-card.going-s .sc-name { color: var(--going); }
+.sum-card.pc-s    .sc-name { color: var(--pc); }
+.sum-card .sc-when { font-size: 13px; color: var(--mid); line-height: 1.6; }
+.sum-card .sc-ex   { font-size: 12px; font-style: italic; margin-top: 8px; }
+.sum-card.will-s  .sc-ex { color: var(--will); }
+.sum-card.going-s .sc-ex { color: var(--going); }
+.sum-card.pc-s    .sc-ex { color: var(--pc); }
+.sum-cta {
+  font-size: 14px;
+  color: var(--light);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* KEYBOARD HINT */
+.kbd-hint {
+  position: absolute;
+  bottom: 14px; right: 18px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  display: flex; gap: 6px; align-items: center;
+}
+.kbd { background: rgba(255,255,255,0.1); border-radius: 4px; padding: 2px 6px; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDES FRAME -->
+<div class="slide-frame">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide active" id="s1">
+    <div class="s1-tag">1º ESO · English · Unit: Holidays</div>
+    <div class="s1-title">Future<br><span>Tenses &</span><br>Holidays</div>
+    <div class="s1-pills">
+      <span class="s1-pill pill-w">Will</span>
+      <span class="s1-pill pill-g">Going to</span>
+      <span class="s1-pill pill-p">Present Continuous</span>
+      <span class="s1-pill pill-i">Invitations</span>
+    </div>
+    <div class="s1-num">1</div>
+    <div class="kbd-hint">
+      <span class="kbd">←</span><span class="kbd">→</span> to navigate
+    </div>
+  </div>
+
+  <!-- SLIDE 2: WILL -->
+  <div class="slide" id="s2">
+    <div class="tense-slide">
+      <div class="tense-left">
+        <div class="tense-accent will-accent"></div>
+        <div class="tense-name">Future<br>with <em>will</em></div>
+        <div class="tense-use">For predictions, spontaneous decisions, promises and offers.</div>
+        <div class="tense-formula will-formula">
+          <strong>+</strong> S + <strong>will</strong> + verb<br>
+          <strong>−</strong> S + <strong>won't</strong> + verb<br>
+          <strong>?</strong> <strong>Will</strong> + S + verb?
+        </div>
+      </div>
+      <div class="tense-right">
+        <h3>Examples</h3>
+        <div class="ex-card">
+          <span class="ex-icon">🔮</span>
+          <div class="ex-content">
+            <div class="ex-en">I <mark class="will-mark">will visit</mark> Paris next summer.</div>
+            <div class="ex-context">prediction about the future</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">✈️</span>
+          <div class="ex-content">
+            <div class="ex-en">She <mark class="will-mark">won't fly</mark> — she hates planes!</div>
+            <div class="ex-context">negative prediction</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">☕</span>
+          <div class="ex-content">
+            <div class="ex-en">A: The bag is heavy! &nbsp; B: I <mark class="will-mark">will carry</mark> it for you.</div>
+            <div class="ex-context">spontaneous offer — decided right now</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🌤️</span>
+          <div class="ex-content">
+            <div class="ex-en">It <mark class="will-mark">will be</mark> sunny tomorrow.</div>
+            <div class="ex-context">weather prediction</div>
+          </div>
+        </div>
+        <div class="when-box will-when">
+          ⚡ Use WILL when you predict, decide NOW, promise or offer.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: GOING TO -->
+  <div class="slide" id="s3">
+    <div class="tense-slide">
+      <div class="tense-left">
+        <div class="tense-accent going-accent"></div>
+        <div class="tense-name">Future<br>with <em>going to</em></div>
+        <div class="tense-use">For plans already decided and predictions based on visible evidence.</div>
+        <div class="tense-formula going-formula">
+          <strong>+</strong> S + <strong>am/is/are going to</strong> + verb<br>
+          <strong>−</strong> S + <strong>isn't/aren't going to</strong> + verb<br>
+          <strong>?</strong> <strong>Am/Is/Are</strong> + S + going to + verb?
+        </div>
+      </div>
+      <div class="tense-right">
+        <h3>Examples</h3>
+        <div class="ex-card">
+          <span class="ex-icon">🗼</span>
+          <div class="ex-content">
+            <div class="ex-en">We <mark class="going-mark">are going to visit</mark> the Eiffel Tower.</div>
+            <div class="ex-context">plan decided before speaking</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🌧️</span>
+          <div class="ex-content">
+            <div class="ex-en">Look at those clouds! It <mark class="going-mark">is going to rain!</mark></div>
+            <div class="ex-context">evidence visible right now</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🧳</span>
+          <div class="ex-content">
+            <div class="ex-en">She <mark class="going-mark">is going to pack</mark> her suitcase tonight.</div>
+            <div class="ex-context">planned intention</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🚂</span>
+          <div class="ex-content">
+            <div class="ex-en">He <mark class="going-mark">isn't going to travel</mark> by plane.</div>
+            <div class="ex-context">negative plan</div>
+          </div>
+        </div>
+        <div class="when-box going-when">
+          📅 Use GOING TO when you already have a plan or see evidence.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PRESENT CONTINUOUS -->
+  <div class="slide" id="s4">
+    <div class="tense-slide">
+      <div class="tense-left">
+        <div class="tense-accent pc-accent"></div>
+        <div class="tense-name">Present<br>Continuous</div>
+        <div class="tense-use">For fixed future arrangements — already booked or confirmed!</div>
+        <div class="tense-formula pc-formula">
+          <strong>+</strong> S + <strong>am/is/are</strong> + verb<strong>-ing</strong><br>
+          <strong>−</strong> S + <strong>isn't/aren't</strong> + verb<strong>-ing</strong><br>
+          Signal words: tomorrow · next Friday · on Monday
+        </div>
+      </div>
+      <div class="tense-right">
+        <h3>Examples</h3>
+        <div class="ex-card">
+          <span class="ex-icon">🛫</span>
+          <div class="ex-content">
+            <div class="ex-en">We <mark class="pc-mark">are flying</mark> to Rome on Friday.</div>
+            <div class="ex-context">tickets already booked!</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🤝</span>
+          <div class="ex-content">
+            <div class="ex-en">I <mark class="pc-mark">am meeting</mark> my friends at the airport at 9.</div>
+            <div class="ex-context">confirmed arrangement</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🚌</span>
+          <div class="ex-content">
+            <div class="ex-en">They <mark class="pc-mark">are leaving</mark> at 8 am tomorrow.</div>
+            <div class="ex-context">fixed departure time</div>
+          </div>
+        </div>
+        <div class="ex-card">
+          <span class="ex-icon">🏨</span>
+          <div class="ex-content">
+            <div class="ex-en">She <mark class="pc-mark">is staying</mark> at Hotel Ritz next week.</div>
+            <div class="ex-context">reservation confirmed</div>
+          </div>
+        </div>
+        <div class="when-box pc-when">
+          🎫 Use PRES. CONTINUOUS when tickets/rooms are already booked.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: COMPARISON -->
+  <div class="slide" id="s5">
+    <h2>Same situation — different tense</h2>
+    <div class="s5-sub">The context tells you which one to use</div>
+    <div class="cmp-row">
+      <span class="cmp-tag cmp-tag-w">WILL</span>
+      <div class="cmp-sentence">I think <strong class="cmp-w">it will rain</strong> tomorrow.</div>
+      <div class="cmp-reason">General prediction — no evidence now</div>
+    </div>
+    <div class="cmp-row">
+      <span class="cmp-tag cmp-tag-g">GOING TO</span>
+      <div class="cmp-sentence">Look at those clouds! <strong class="cmp-g">It's going to rain!</strong></div>
+      <div class="cmp-reason">Evidence visible right now</div>
+    </div>
+    <div class="cmp-row">
+      <span class="cmp-tag cmp-tag-p">PRES. CONT.</span>
+      <div class="cmp-sentence"><strong class="cmp-p">We're flying</strong> to London on Friday.</div>
+      <div class="cmp-reason">Tickets booked — fixed arrangement</div>
+    </div>
+    <div class="cmp-row">
+      <span class="cmp-tag cmp-tag-w">WILL</span>
+      <div class="cmp-sentence">A: My bag is heavy! &nbsp; B: I <strong class="cmp-w">will carry</strong> it!</div>
+      <div class="cmp-reason">Spontaneous offer — decided NOW</div>
+    </div>
+    <div class="cmp-row">
+      <span class="cmp-tag cmp-tag-g">GOING TO</span>
+      <div class="cmp-sentence">I <strong class="cmp-g">am going to visit</strong> my grandma this summer.</div>
+      <div class="cmp-reason">Planned before speaking</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: VOCABULARY -->
+  <div class="slide" id="s6">
+    <h2>Holiday vocabulary</h2>
+    <div class="s6-sub">Hover over a card to see it in a sentence!</div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="vc-en">suitcase</span><span class="vc-es">maleta</span><span class="vc-ex">I will pack my suitcase tonight.</span></div>
+      <div class="vocab-card"><span class="vc-en">passport</span><span class="vc-es">pasaporte</span><span class="vc-ex">Will you bring your passport?</span></div>
+      <div class="vocab-card"><span class="vc-en">flight</span><span class="vc-es">vuelo</span><span class="vc-ex">Our flight is leaving at 7 am.</span></div>
+      <div class="vocab-card"><span class="vc-en">boarding pass</span><span class="vc-es">tarjeta de embarque</span><span class="vc-ex">She is going to print her boarding pass.</span></div>
+      <div class="vocab-card"><span class="vc-en">hotel</span><span class="vc-es">hotel</span><span class="vc-ex">We are staying at a nice hotel.</span></div>
+      <div class="vocab-card"><span class="vc-en">reservation</span><span class="vc-es">reserva</span><span class="vc-ex">I am going to make a reservation.</span></div>
+      <div class="vocab-card"><span class="vc-en">sunscreen</span><span class="vc-es">protector solar</span><span class="vc-ex">I will bring sunscreen to the beach.</span></div>
+      <div class="vocab-card"><span class="vc-en">departure</span><span class="vc-es">salida</span><span class="vc-ex">Our departure is at gate 12.</span></div>
+      <div class="vocab-card"><span class="vc-en">arrival</span><span class="vc-es">llegada</span><span class="vc-ex">The arrival time is 15:30.</span></div>
+      <div class="vocab-card"><span class="vc-en">destination</span><span class="vc-es">destino</span><span class="vc-ex">Our destination is Rome!</span></div>
+      <div class="vocab-card"><span class="vc-en">souvenir</span><span class="vc-es">recuerdo</span><span class="vc-ex">I will buy a souvenir for you.</span></div>
+      <div class="vocab-card"><span class="vc-en">campsite</span><span class="vc-es">camping</span><span class="vc-ex">We are going to stay at a campsite.</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: INVITATIONS -->
+  <div class="slide" id="s7">
+    <h2>Invitations & responses</h2>
+    <div class="s7-sub">Making, accepting and declining invitations in English</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="inv-card invite">
+          <div class="inv-type">Inviting</div>
+          <div class="inv-phrases">
+            <div class="inv-phrase">Would you like to come to the beach?</div>
+            <div class="inv-phrase">Do you want to visit the museum?</div>
+            <div class="inv-phrase">How about going to the park?</div>
+          </div>
+        </div>
+        <div class="inv-card decline">
+          <div class="inv-type">Declining politely</div>
+          <div class="inv-phrases">
+            <div class="inv-phrase">I'm sorry, I can't.</div>
+            <div class="inv-phrase">Thanks, but I'm busy.</div>
+            <div class="inv-phrase">I'd love to, but I have plans.</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="inv-card accept">
+          <div class="inv-type">Accepting</div>
+          <div class="inv-phrases">
+            <div class="inv-phrase">Yes, I'd love to!</div>
+            <div class="inv-phrase">That sounds great!</div>
+            <div class="inv-phrase">What a great idea!</div>
+          </div>
+        </div>
+        <div class="inv-dialogue">
+          <div class="inv-dialogue-title">Mini dialogue</div>
+          <div class="bubble-row">
+            <div class="bubble-avatar av-a">A</div>
+            <div class="bubble a">Would you like to come to the beach on Saturday?</div>
+          </div>
+          <div class="bubble-row right">
+            <div class="bubble-avatar av-b">B</div>
+            <div class="bubble b">I'd love to! What time are we leaving?</div>
+          </div>
+          <div class="bubble-row">
+            <div class="bubble-avatar av-a">A</div>
+            <div class="bubble a">We're leaving at 10 am. I'll bring the sunscreen!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: QUICK QUIZ -->
+  <div class="slide" id="s8">
+    <h2>Quick check! ✋</h2>
+    <div class="q8-sub">Click the correct answer</div>
+    <div class="quiz-q" id="qq">
+      <div class="qtext" id="qtext">Loading...</div>
+      <div class="quiz-opts" id="qopts"></div>
+    </div>
+    <div class="quiz-score">Question <span id="qnum">1</span>/5 &nbsp;·&nbsp; Score: <span id="qscore">0</span></div>
+  </div>
+
+  <!-- SLIDE 9: SUMMARY -->
+  <div class="slide" id="s9">
+    <h2>Remember! 🎯</h2>
+    <div class="summary-grid">
+      <div class="sum-card will-s">
+        <div class="sc-name">Will</div>
+        <div class="sc-when">Prediction · spontaneous decision · promise · offer</div>
+        <div class="sc-ex">"I will help you!" · "It will be sunny."</div>
+      </div>
+      <div class="sum-card going-s">
+        <div class="sc-name">Going to</div>
+        <div class="sc-when">Prior plan · prediction with visible evidence</div>
+        <div class="sc-ex">"We're going to visit Rome." · "It's going to rain!"</div>
+      </div>
+      <div class="sum-card pc-s">
+        <div class="sc-name">Present Continuous</div>
+        <div class="sc-when">Fixed arrangement — already booked or confirmed</div>
+        <div class="sc-ex">"We're flying on Friday." (tickets booked!)</div>
+      </div>
+    </div>
+    <div class="sum-cta">
+      Great work! Now practise using these tenses to talk about your own holiday plans. 🏖️✈️🌍
+    </div>
+  </div>
+
+</div><!-- end slide-frame -->
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="ctrl-btn" id="btn-prev" onclick="changeSlide(-1)" disabled>← Prev</button>
+  <div class="dot-row" id="dot-row"></div>
+  <span class="slide-counter" id="counter">1 / 9</span>
+  <button class="ctrl-btn" id="btn-next" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<script>
+const TOTAL = 9;
+let current = 1;
+
+// Build dots
+const dotRow = document.getElementById('dot-row');
+for(let i=1; i<=TOTAL; i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===1?' active':'');
+  d.onclick = () => goTo(i);
+  dotRow.appendChild(d);
+}
+
+function goTo(n, dir){
+  const prev = document.getElementById('s'+current);
+  prev.classList.add('exit');
+  setTimeout(()=>prev.classList.remove('exit'),400);
+  prev.classList.remove('active');
+  current = n;
+  document.getElementById('s'+current).classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===current-1));
+  document.getElementById('counter').textContent = current+' / '+TOTAL;
+  document.getElementById('btn-prev').disabled = current===1;
+  document.getElementById('btn-next').disabled = current===TOTAL;
+  if(current===8) initQuiz();
+}
+
+function changeSlide(d){
+  const next = current+d;
+  if(next<1||next>TOTAL) return;
+  goTo(next, d);
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight') changeSlide(1);
+  if(e.key==='ArrowLeft') changeSlide(-1);
+});
+
+// ---- QUIZ ----
+const QUESTIONS = [
+  { q:'Look at the clouds — it _____ rain!', opts:['will', 'is going to', 'is raining', 'rains'], correct:1,
+    hint:'You can SEE the clouds → evidence → going to' },
+  { q:'"The bag is heavy." "Don\'t worry, I _____ carry it for you!"', opts:['am going to','am carrying','will','going to'], correct:2,
+    hint:'Spontaneous offer, decided right now → will' },
+  { q:'We _____ to Rome on Friday. Tickets are booked!', opts:['will fly','are flying','going to fly','fly'], correct:1,
+    hint:'Already booked → fixed arrangement → Present Continuous' },
+  { q:'Which is the correct invitation?', opts:['Come beach!','Would you like to come to the beach?','You come beach tomorrow?','Go to beach!'], correct:1,
+    hint:'Would you like to + verb? = polite invitation' },
+  { q:'She _____ visit the museum. (plan she decided last week)', opts:["she'll visit","is visiting tomorrow","is going to visit","visits"], correct:2,
+    hint:'Plan decided BEFORE speaking → going to' }
+];
+
+let qIdx=0, score=0, qDone=false;
+
+function initQuiz(){
+  qIdx=0; score=0; qDone=false;
+  renderQ();
+}
+
+function renderQ(){
+  if(qIdx>=QUESTIONS.length){
+    document.getElementById('qq').innerHTML=`<div style="text-align:center; padding:20px;">
+      <div style="font-size:40px; margin-bottom:12px;">${score>=4?'🏆':score>=2?'👍':'📚'}</div>
+      <div style="font-size:22px; color:#fff; margin-bottom:8px;">${score} / ${QUESTIONS.length} correct!</div>
+      <div style="font-size:14px; color:rgba(255,255,255,0.5);">${score>=4?'Excellent! You know your future tenses!':score>=2?'Good effort! Review the slides and try again.':'Keep practising — check the examples again.'}</div>
+      <button onclick="initQuiz()" style="margin-top:16px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; border-radius:8px; padding:10px 24px; cursor:pointer; font-size:13px;">Try again</button>
+    </div>`;
+    return;
+  }
+  const q=QUESTIONS[qIdx];
+  document.getElementById('qnum').textContent=qIdx+1;
+  document.getElementById('qscore').textContent=score;
+  document.getElementById('qtext').textContent=q.q;
+  const opts=document.getElementById('qopts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qopt'; btn.textContent=o;
+    btn.onclick=()=>answerQ(i,q.correct,q.hint,btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(chosen, correct, hint, btn){
+  if(qDone) return;
+  qDone=true;
+  const btns=document.querySelectorAll('.qopt');
+  btns.forEach(b=>b.disabled=true);
+  if(chosen===correct){ btn.classList.add('correct'); score++; }
+  else { btn.classList.add('wrong'); btns[correct].classList.add('correct'); }
+  document.getElementById('qscore').textContent=score;
+  setTimeout(()=>{ qIdx++; qDone=false; renderQ(); }, 1400);
+}
+
+initQuiz();
+</script>
+</body>
+</html>
